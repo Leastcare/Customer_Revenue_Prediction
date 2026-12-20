@@ -54,12 +54,14 @@ Transaction-level data is aggregated to one row per customer:
 
 ## UI/UX & Feature Enhancements
 
-- **Cinematic 3D Splash Screen (Revenue Intelligence Factory):** Interactive full-viewport WebGL experience built with **Three.js** via Streamlit `components.v2` (no extra Python dependencies or page reload required).
-  - **6-Stage Construction Sequence:** Foundation & gantry hall → Customer Data Intake (`Online Retail II`) → 5 visually distinct feature stations (`TOTAL QUANTITY`, `AVERAGE PRICE`, `NUMBER OF TRANSACTIONS`, `NUMBER OF PRODUCTS`, `AVERAGE QUANTITY`) → transparent animated data pipelines → central **Linear Regression** prediction engine (tilted 3D hyperplane & scatter points inside gimbal rings, not a neural network) → **Revenue Output Terminal** with self-drawing illustrative waveform.
-  - **Continuous Living Scene & Camera Walkthrough:** Smooth `CatmullRomCurve3` ground-level walkthrough transitioning to a hero pullback with subtle mouse parallax, plus continuous motion across conveyors, robotic arms, gauges, carousels, and flowing data particles.
-  - **Controls & Themes:** Supports both Dark Mode (original purple gradient) and Light Mode (Slate & Teal) via a subtle top-right toggle, plus a discreet **Skip Intro** control. Title reveal (`CUSTOMER REVENUE PREDICTION`) and **Enter the Factory** button (Lucide `ArrowRight`) transition smoothly into the dashboard.
-  - **Visit Behaviour:** Plays on every fresh visit or browser refresh (no permanent browser storage bypass); stays inside the dashboard for subsequent Streamlit reruns.
-  - **Adaptive Performance & Fallbacks:** Scales pixel ratio, segments, and particle counts for desktop/tablet/mobile. Gracefully falls back to a lightweight animated isometric SVG factory if WebGL is unavailable, `prefers-reduced-motion` is enabled, or the Three.js CDN is unreachable.
+- **5-Second 3D Splash Screen (Revenue Intelligence Factory):** Interactive full-viewport WebGL experience built with **Three.js** via Streamlit `components.v2` (no extra Python dependencies or page reload required) that automatically transitions to the dashboard after a strict **5-second maximum** with no buttons or user interaction required.
+  - **0–1s:** Futuristic industrial foundation, floor grid, gantry arches, and intake bay assemble.
+  - **1–2s:** Five distinct processing stations assemble rapidly (`Total Quantity`, `Average Price`, `Number of Transactions`, `Number of Products`, `Average Quantity`).
+  - **2–3s:** Glowing transparent data pipelines connect all five stations toward the center.
+  - **3–4s:** Central **Linear Regression** engine (tilted 3D hyperplane inside gimbal rings) and output terminal activate.
+  - **4–5s:** Completed factory is revealed with `CUSTOMER REVENUE PREDICTION` / *Where customer data becomes revenue intelligence.*, then fades automatically into the dashboard at 5.0 seconds.
+  - **Theme & Visit Behaviour:** Preserves the original dark purple gradient (`#0f0c29` → `#302b63` → `#24243e`) and supports the Slate & Teal light theme. Plays on every fresh visit or browser refresh (`st.session_state`); subsequent dashboard reruns never replay it.
+  - **Instant Frame-0 Fallback:** Renders a lightweight animated SVG factory immediately while Three.js loads (1.8s timeout) and falls back seamlessly when WebGL is unavailable or `prefers-reduced-motion` is enabled — always respecting the strict 5-second ceiling.
 - **Consistent Lucide Icons:** All emojis in the application UI have been replaced with inline SVG Lucide icons (and SVG CSS masks for native Streamlit widgets) with consistent size and stroke weight.
 - **Dark & Light Theme Toggle:** Switch directly from the sidebar while preserving all entered input values, the latest prediction, and session history.
   - **Dark Mode (default):** Preserves the original purple gradient (`#0f0c29` → `#302b63` → `#24243e`) and visual identity.

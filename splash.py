@@ -1,8 +1,9 @@
-"""Cinematic 3D Revenue Intelligence Factory splash screen for Streamlit.
+"""Cinematic 5-second 3D Revenue Intelligence Factory splash screen.
 
 Mounts a full-viewport, style-isolated Streamlit v2 custom component running
-a procedural Three.js WebGL factory construction sequence (with an automatic
-animated SVG fallback for reduced motion, offline CDN, or WebGL unavailability).
+a compressed 5-second procedural Three.js WebGL factory sequence (with an
+automatic animated SVG fallback). Transitions automatically to the dashboard
+after 5 seconds with no user interaction required.
 """
 
 from pathlib import Path
@@ -38,7 +39,7 @@ _SPLASH_HOST_CSS = """
 
 
 def _noop() -> None:
-    """No-op callback so Streamlit routes transient v2 triggers back to Python."""
+    """No-op callback so Streamlit routes the transient auto-exit trigger."""
 
 
 @st.cache_resource
@@ -51,7 +52,7 @@ def _get_splash_component():
     js_text = SPLASH_JS_PATH.read_text(encoding="utf-8")
 
     return st.components.v2.component(
-        "revenue_intelligence_factory_splash",
+        "revenue_intelligence_factory_splash_v2",
         css=css_text,
         js=js_text,
         isolate_styles=True,
@@ -59,11 +60,10 @@ def _get_splash_component():
 
 
 def render_splash_if_needed(meta: dict) -> bool:
-    """Render the splash screen on fresh visits.
+    """Render the 5-second splash screen on fresh visits or page refreshes.
 
-    Returns True when the splash screen is currently displayed (caller should
-    call ``st.stop()``), or False once the user has entered the factory for
-    the active session.
+    Returns True while the splash screen is active (caller should stop),
+    or False once the 5-second transition has completed for this session.
     """
     if "splash_completed" not in st.session_state:
         st.session_state["splash_completed"] = False
@@ -87,22 +87,13 @@ def render_splash_if_needed(meta: dict) -> bool:
             "theme": active_theme,
             "model_name": meta.get("algorithm", "Linear Regression"),
             "n_features": int(meta.get("n_features", 5)),
-            "arrow_svg": lucide_svg("arrow-right", size=17),
-            "sun_svg": lucide_svg("sun", size=16),
-            "moon_svg": lucide_svg("moon", size=16),
             "logo_svg": lucide_svg("wallet", size=15),
         },
         on_entered_change=_noop,
-        on_theme_change=_noop,
     )
 
-    if result:
-        new_theme = result.get("theme")
-        if new_theme in ("light", "dark"):
-            st.session_state["theme_toggle"] = new_theme == "light"
-
-        if result.get("entered"):
-            st.session_state["splash_completed"] = True
-            st.rerun()
+    if result and result.get("entered"):
+        st.session_state["splash_completed"] = True
+        st.rerun()
 
     return True
