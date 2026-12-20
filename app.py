@@ -16,6 +16,7 @@ import pandas as pd
 import streamlit as st
 
 from charts import build_coefficient_chart, build_model_comparison_bar
+from splash import render_splash_if_needed
 from styles import build_stylesheet
 from ui_icons import icon_heading, lucide_svg
 
@@ -144,9 +145,6 @@ def build_report_csv(record: dict, meta: dict) -> bytes:
 
 init_session_state()
 
-active_theme = "light" if st.session_state["theme_toggle"] else "dark"
-st.markdown(build_stylesheet(active_theme), unsafe_allow_html=True)
-
 
 # ---------------------------------------------------
 # Load Model & Metadata
@@ -172,6 +170,17 @@ try:
 except FileNotFoundError as e:
     st.error(f"Required file not found: {e}")
     st.stop()
+
+
+# ---------------------------------------------------
+# Cinematic 3D Splash Screen (fresh visits / refresh)
+# ---------------------------------------------------
+if render_splash_if_needed(meta):
+    st.stop()
+
+
+active_theme = "light" if st.session_state["theme_toggle"] else "dark"
+st.markdown(build_stylesheet(active_theme), unsafe_allow_html=True)
 
 
 # ---------------------------------------------------

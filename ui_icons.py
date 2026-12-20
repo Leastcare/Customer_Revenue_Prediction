@@ -185,6 +185,10 @@ LUCIDE_PATHS: dict[str, str] = {
     "moon": (
         '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'
     ),
+    "arrow-right": (
+        '<path d="M5 12h14"/>'
+        '<path d="m12 5 7 7-7 7"/>'
+    ),
 }
 
 

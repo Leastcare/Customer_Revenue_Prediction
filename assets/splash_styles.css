@@ -1,0 +1,548 @@
+/* Revenue Intelligence Factory — Splash Screen Stylesheet
+ * Mounted inside a Streamlit components.v2 ShadowRoot for full style isolation.
+ * Preserves the original dark purple gradient and Slate & Teal light palette.
+ */
+
+:host {
+  display: block;
+}
+
+.rif-root {
+  --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  --surface: rgba(15, 12, 41, 0.56);
+  --surface-strong: rgba(15, 12, 41, 0.78);
+  --border: rgba(167, 139, 250, 0.28);
+  --text-primary: #f8fafc;
+  --text-secondary: rgba(226, 232, 240, 0.78);
+  --accent: #a78bfa;
+  --accent-solid: #7c3aed;
+  --accent-solid-2: #2563eb;
+  --accent-hover: #8b5cf6;
+  --accent-soft: rgba(124, 58, 237, 0.22);
+  --btn-text: #ffffff;
+  --btn-bg: linear-gradient(135deg, #7c3aed, #2563eb);
+  --btn-shadow: 0 10px 30px rgba(124, 58, 237, 0.38);
+  --btn-shadow-hover: 0 14px 38px rgba(124, 58, 237, 0.58);
+  --vignette: radial-gradient(ellipse at center, rgba(15, 12, 41, 0.05) 38%, rgba(10, 8, 28, 0.72) 100%);
+  --scrim: linear-gradient(to top, rgba(15, 12, 41, 0.88) 0%, rgba(15, 12, 41, 0.52) 45%, rgba(15, 12, 41, 0) 100%);
+
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 999999;
+  overflow: hidden;
+  background: var(--bg-gradient);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  transition: background 0.45s ease, color 0.35s ease, opacity 0.45s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+.rif-root[data-theme="light"] {
+  --bg-gradient: #F3F7F7;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-strong: rgba(255, 255, 255, 0.94);
+  --border: #DCE7E5;
+  --text-primary: #1E3438;
+  --text-secondary: #647477;
+  --accent: #0F766E;
+  --accent-solid: #0F766E;
+  --accent-solid-2: #115E59;
+  --accent-hover: #115E59;
+  --accent-soft: #D5EFEB;
+  --btn-text: #FFFFFF;
+  --btn-bg: #0F766E;
+  --btn-shadow: none;
+  --btn-shadow-hover: none;
+  --vignette: radial-gradient(ellipse at center, rgba(243, 247, 247, 0) 48%, rgba(220, 231, 229, 0.55) 100%);
+  --scrim: linear-gradient(to top, rgba(243, 247, 247, 0.94) 0%, rgba(243, 247, 247, 0.65) 48%, rgba(243, 247, 247, 0) 100%);
+}
+
+.rif-root.is-exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Full-bleed WebGL Canvas */
+.rif-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.rif-canvas-wrap canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Subtle architectural vignette & readability scrim */
+.rif-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--vignette);
+}
+
+.rif-scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 58vh;
+  z-index: 3;
+  pointer-events: none;
+  background: var(--scrim);
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.rif-root.is-revealed .rif-scrim {
+  opacity: 1;
+}
+
+/* Top utility bar (theme toggle + discreet skip control) */
+.rif-topbar {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  right: 24px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.rif-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  pointer-events: auto;
+}
+
+.rif-brand-mark svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.rif-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.rif-icon-btn,
+.rif-skip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-primary);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.rif-icon-btn {
+  width: 36px;
+  padding: 0;
+  justify-content: center;
+}
+
+.rif-skip-btn {
+  opacity: 0.78;
+}
+
+.rif-icon-btn:hover,
+.rif-skip-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  opacity: 1;
+}
+
+.rif-root.is-revealed .rif-skip-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Instant Loading Indicator (fades away once first 3D frame renders) */
+.rif-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--bg-gradient);
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.rif-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.rif-loader-ring {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  animation: rifSpin 0.9s linear infinite;
+}
+
+.rif-loader-label {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+@keyframes rifSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Subtle bottom-left stage telemetry */
+.rif-stage-hud {
+  position: absolute;
+  left: 28px;
+  bottom: 26px;
+  z-index: 6;
+  width: min(340px, calc(100vw - 56px));
+  pointer-events: none;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.rif-root.is-revealed .rif-stage-hud {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.rif-stage-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.rif-stage-index {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.rif-stage-name {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.rif-progress-track {
+  width: 100%;
+  height: 2px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.rif-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.12s linear;
+}
+
+/* Final Branding & Entry Overlay (revealed after construction & walkthrough) */
+.rif-hero {
+  position: absolute;
+  left: 50%;
+  bottom: 7.5vh;
+  transform: translate(-50%, 24px);
+  z-index: 9;
+  width: min(860px, calc(100vw - 36px));
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rif-root.is-revealed .rif-hero {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.rif-hero-kicker {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.rif-hero-title {
+  margin: 0;
+  font-size: clamp(1.85rem, 4.4vw, 3.35rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.12;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.rif-hero-tagline {
+  margin: 14px auto 22px auto;
+  max-width: 560px;
+  font-size: clamp(0.95rem, 1.5vw, 1.12rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.rif-specs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.rif-spec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.rif-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+}
+
+.rif-root[data-theme="light"] .rif-status-dot {
+  background: #0F766E;
+}
+
+.rif-enter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 34px;
+  border: none;
+  border-radius: 12px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: var(--btn-shadow);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s ease,
+              background-color 0.2s ease;
+}
+
+.rif-enter-btn svg {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  flex-shrink: 0;
+}
+
+.rif-enter-btn:hover {
+  transform: translateY(-2px);
+  background: var(--accent-hover);
+  box-shadow: var(--btn-shadow-hover);
+}
+
+.rif-root[data-theme="dark"] .rif-enter-btn:hover {
+  background: var(--btn-bg);
+}
+
+.rif-enter-btn:hover svg {
+  transform: translateX(4px);
+}
+
+.rif-enter-btn:focus-visible,
+.rif-icon-btn:focus-visible,
+.rif-skip-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Fallback 2.5D Isometric SVG Factory (WebGL unavailable / reduced motion / offline CDN) */
+.rif-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 24px 230px 24px;
+}
+
+.rif-fallback svg {
+  width: min(1040px, 100%);
+  max-height: 58vh;
+  height: auto;
+}
+
+.rif-flow-line {
+  stroke-dasharray: 8 8;
+  animation: rifDash 1.4s linear infinite;
+}
+
+@keyframes rifDash {
+  to { stroke-dashoffset: -32; }
+}
+
+.rif-pulse-node {
+  animation: rifPulse 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes rifPulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+.rif-wave-draw {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: rifDrawWave 2.2s ease forwards;
+}
+
+@keyframes rifDrawWave {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rif-flow-line,
+  .rif-pulse-node,
+  .rif-loader-ring {
+    animation: none;
+  }
+  .rif-wave-draw {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+}
+
+/* Responsive Tablet & Mobile Adjustments */
+@media (max-width: 1024px) {
+  .rif-hero {
+    bottom: 6vh;
+  }
+  .rif-hero-title {
+    letter-spacing: 0.06em;
+  }
+}
+
+@media (max-width: 768px) {
+  .rif-topbar {
+    top: 14px;
+    left: 14px;
+    right: 14px;
+  }
+  .rif-brand-mark span {
+    display: none;
+  }
+  .rif-brand-mark {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+  .rif-stage-hud {
+    left: 16px;
+    right: 16px;
+    bottom: 20px;
+    width: auto;
+  }
+  .rif-hero {
+    bottom: 4.5vh;
+    width: calc(100vw - 28px);
+  }
+  .rif-hero-title {
+    font-size: 1.55rem;
+    letter-spacing: 0.05em;
+  }
+  .rif-hero-tagline {
+    font-size: 0.9rem;
+    margin: 10px auto 16px auto;
+  }
+  .rif-specs {
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .rif-spec-pill {
+    font-size: 10px;
+    padding: 5px 10px;
+    letter-spacing: 0.08em;
+  }
+  .rif-enter-btn {
+    width: 100%;
+    max-width: 300px;
+    padding: 13px 24px;
+    font-size: 12px;
+  }
+  .rif-fallback {
+    padding: 68px 12px 260px 12px;
+  }
+}

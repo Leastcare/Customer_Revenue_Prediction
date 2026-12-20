@@ -54,6 +54,12 @@ Transaction-level data is aggregated to one row per customer:
 
 ## UI/UX & Feature Enhancements
 
+- **Cinematic 3D Splash Screen (Revenue Intelligence Factory):** Interactive full-viewport WebGL experience built with **Three.js** via Streamlit `components.v2` (no extra Python dependencies or page reload required).
+  - **6-Stage Construction Sequence:** Foundation & gantry hall → Customer Data Intake (`Online Retail II`) → 5 visually distinct feature stations (`TOTAL QUANTITY`, `AVERAGE PRICE`, `NUMBER OF TRANSACTIONS`, `NUMBER OF PRODUCTS`, `AVERAGE QUANTITY`) → transparent animated data pipelines → central **Linear Regression** prediction engine (tilted 3D hyperplane & scatter points inside gimbal rings, not a neural network) → **Revenue Output Terminal** with self-drawing illustrative waveform.
+  - **Continuous Living Scene & Camera Walkthrough:** Smooth `CatmullRomCurve3` ground-level walkthrough transitioning to a hero pullback with subtle mouse parallax, plus continuous motion across conveyors, robotic arms, gauges, carousels, and flowing data particles.
+  - **Controls & Themes:** Supports both Dark Mode (original purple gradient) and Light Mode (Slate & Teal) via a subtle top-right toggle, plus a discreet **Skip Intro** control. Title reveal (`CUSTOMER REVENUE PREDICTION`) and **Enter the Factory** button (Lucide `ArrowRight`) transition smoothly into the dashboard.
+  - **Visit Behaviour:** Plays on every fresh visit or browser refresh (no permanent browser storage bypass); stays inside the dashboard for subsequent Streamlit reruns.
+  - **Adaptive Performance & Fallbacks:** Scales pixel ratio, segments, and particle counts for desktop/tablet/mobile. Gracefully falls back to a lightweight animated isometric SVG factory if WebGL is unavailable, `prefers-reduced-motion` is enabled, or the Three.js CDN is unreachable.
 - **Consistent Lucide Icons:** All emojis in the application UI have been replaced with inline SVG Lucide icons (and SVG CSS masks for native Streamlit widgets) with consistent size and stroke weight.
 - **Dark & Light Theme Toggle:** Switch directly from the sidebar while preserving all entered input values, the latest prediction, and session history.
   - **Dark Mode (default):** Preserves the original purple gradient (`#0f0c29` → `#302b63` → `#24243e`) and visual identity.
@@ -100,11 +106,14 @@ The app will open in your browser at `http://localhost:8501`.
 Customer_Revenue_Prediction/
 │
 ├── app.py                              # Main Streamlit web application
+├── splash.py                           # Streamlit components.v2 3D splash bridge
 ├── styles.py                           # Dark & Light theme CSS + widget icon bindings
 ├── charts.py                           # Plotly model comparison & coefficient charts
 ├── ui_icons.py                         # Centralized Lucide SVG icon helper
 ├── assets/
-│   └── favicon.svg                     # Lucide wallet SVG favicon
+│   ├── favicon.svg                     # Lucide wallet SVG favicon
+│   ├── splash_styles.css               # Theme-aware splash overlay styles
+│   └── splash.js                       # Procedural Three.js 3D factory & SVG fallback
 ├── Customer_Revenue_Prediction.ipynb   # Full ML pipeline notebook
 ├── details.md                          # Interview preparation & project notes
 ├── linear_regression_model.pkl         # Serialised trained model
