@@ -30,6 +30,14 @@ def _theme_tokens(is_light: bool) -> dict[str, str]:
             "input-bg": "#FFFFFF",
             "input-text": "#1E3438",
             "input-border": "#DCE7E5",
+            "input-focus-border": "#0F766E",
+            "input-placeholder": "#647477",
+            "input-btn-color": "#1E3438",
+            "input-btn-hover-bg": "#D5EFEB",
+            "input-btn-hover-color": "#0F766E",
+            "input-disabled-bg": "#F3F7F7",
+            "input-disabled-text": "#647477",
+            "input-color-scheme": "light",
             "code-bg": "#EEF5F4",
             "code-text": "#0F766E",
             "divider-bg": "#DCE7E5",
@@ -93,6 +101,14 @@ def _theme_tokens(is_light: bool) -> dict[str, str]:
         "input-bg": "rgba(15, 12, 41, 0.65)",
         "input-text": "#f8fafc",
         "input-border": "rgba(167, 139, 250, 0.25)",
+        "input-focus-border": "#a78bfa",
+        "input-placeholder": "rgba(226, 232, 240, 0.55)",
+        "input-btn-color": "rgba(248, 250, 252, 0.85)",
+        "input-btn-hover-bg": "rgba(124, 58, 237, 0.28)",
+        "input-btn-hover-color": "#ffffff",
+        "input-disabled-bg": "rgba(15, 12, 41, 0.45)",
+        "input-disabled-text": "rgba(226, 232, 240, 0.55)",
+        "input-color-scheme": "dark",
         "code-bg": "rgba(255, 255, 255, 0.08)",
         "code-text": "#c4b5fd",
         "divider-bg": "linear-gradient(to right, transparent, rgba(167, 139, 250, 0.5), transparent)",
@@ -307,23 +323,107 @@ def build_stylesheet(theme: str = "dark") -> str:
         font-weight: 500;
     }}
 
-    [data-testid="stNumberInput"] > div,
+    html body .stApp [data-testid="stNumberInput"] > div,
+    html body .stApp [data-testid="stNumberInput"] [data-testid="stNumberInputContainer"],
     [data-testid="stSelectbox"] [data-baseweb="select"] > div {{
         background-color: var(--input-bg) !important;
         border: 1px solid var(--input-border) !important;
         border-radius: 10px !important;
         color: var(--input-text) !important;
+        color-scheme: var(--input-color-scheme);
+        box-shadow: none !important;
     }}
 
-    [data-testid="stNumberInput"] input {{
+    html body .stApp [data-testid="stNumberInput"] [data-testid="stNumberInputContainer"]:focus-within {{
+        border-color: var(--input-focus-border) !important;
+        box-shadow: 0 0 0 1px var(--input-focus-border) !important;
+    }}
+
+    /* Prevent BaseWeb inner wrappers from painting a conflicting background or border */
+    html body .stApp [data-testid="stNumberInput"] [data-baseweb="input"],
+    html body .stApp [data-testid="stNumberInput"] [data-baseweb="base-input"] {{
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }}
+
+    /* Entered values, default values, focus, and autofill states */
+    html body .stApp [data-testid="stNumberInput"] input,
+    html body .stApp [data-testid="stNumberInput"] input[type="number"],
+    html body .stApp [data-testid="stNumberInput"] input[data-testid="stNumberInputField"],
+    html body .stApp [data-testid="stNumberInput"] input:hover,
+    html body .stApp [data-testid="stNumberInput"] input:focus,
+    html body .stApp [data-testid="stNumberInput"] input:active {{
         color: var(--input-text) !important;
-        background-color: transparent !important;
         -webkit-text-fill-color: var(--input-text) !important;
+        caret-color: var(--input-text) !important;
+        background-color: transparent !important;
+        opacity: 1 !important;
+        color-scheme: var(--input-color-scheme);
     }}
 
-    [data-testid="stNumberInput"] button {{
-        color: var(--text-secondary) !important;
+    html body .stApp [data-testid="stNumberInput"] input:-webkit-autofill,
+    html body .stApp [data-testid="stNumberInput"] input:-webkit-autofill:hover,
+    html body .stApp [data-testid="stNumberInput"] input:-webkit-autofill:focus {{
+        -webkit-text-fill-color: var(--input-text) !important;
+        box-shadow: 0 0 0 1000px var(--input-bg) inset !important;
+        transition: background-color 9999s ease-in-out 0s;
+    }}
+
+    /* Placeholder text */
+    html body .stApp [data-testid="stNumberInput"] input::placeholder,
+    html body .stApp [data-testid="stNumberInput"] input::-webkit-input-placeholder {{
+        color: var(--input-placeholder) !important;
+        -webkit-text-fill-color: var(--input-placeholder) !important;
+        opacity: 1 !important;
+    }}
+
+    /* Disabled input state */
+    html body .stApp [data-testid="stNumberInput"] input:disabled,
+    html body .stApp [data-testid="stNumberInput"] input[disabled] {{
+        background-color: var(--input-disabled-bg) !important;
+        color: var(--input-disabled-text) !important;
+        -webkit-text-fill-color: var(--input-disabled-text) !important;
+        opacity: 1 !important;
+        cursor: not-allowed !important;
+    }}
+
+    /* Plus, minus, and clear buttons + nested SVGs */
+    html body .stApp [data-testid="stNumberInput"] button,
+    html body .stApp [data-testid="stNumberInputStepDown"],
+    html body .stApp [data-testid="stNumberInputStepUp"],
+    html body .stApp [data-testid="stNumberInputClearButton"] {{
+        color: var(--input-btn-color) !important;
         background-color: transparent !important;
+        border: none !important;
+        opacity: 1 !important;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }}
+
+    html body .stApp [data-testid="stNumberInput"] button svg,
+    html body .stApp [data-testid="stNumberInput"] button svg path {{
+        color: var(--input-btn-color) !important;
+        fill: currentColor !important;
+        opacity: 1 !important;
+    }}
+
+    html body .stApp [data-testid="stNumberInput"] button:hover:not(:disabled),
+    html body .stApp [data-testid="stNumberInputStepDown"]:hover:not(:disabled),
+    html body .stApp [data-testid="stNumberInputStepUp"]:hover:not(:disabled),
+    html body .stApp [data-testid="stNumberInputClearButton"]:hover:not(:disabled) {{
+        background-color: var(--input-btn-hover-bg) !important;
+        color: var(--input-btn-hover-color) !important;
+    }}
+
+    html body .stApp [data-testid="stNumberInput"] button:hover:not(:disabled) svg,
+    html body .stApp [data-testid="stNumberInput"] button:hover:not(:disabled) svg path {{
+        color: var(--input-btn-hover-color) !important;
+        fill: currentColor !important;
+    }}
+
+    html body .stApp [data-testid="stNumberInput"] button:disabled {{
+        opacity: 0.4 !important;
+        cursor: not-allowed !important;
     }}
 
     [data-testid="stSelectbox"] [data-baseweb="select"] span,
