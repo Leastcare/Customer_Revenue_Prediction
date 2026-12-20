@@ -1,8 +1,8 @@
-"""Minimal 5-second analytics splash screen for Customer Revenue Prediction.
+"""3-second animated isometric factory splash screen.
 
-Mounts a lightweight, style-isolated Streamlit v2 custom component using pure
-CSS and inline SVG (no 3D libraries, no external CDN, no extra dependencies).
-Transitions automatically after 5 seconds or immediately via Skip Intro.
+Mounts a lightweight, style-isolated Streamlit v2 custom component with a
+self-assembling metallic SVG facility and CSS mechanical animations.
+Automatically transitions after 3 seconds or immediately via Skip Intro.
 """
 
 from pathlib import Path
@@ -13,7 +13,7 @@ ASSETS_DIR = Path(__file__).resolve().parent / "assets"
 SPLASH_CSS_PATH = ASSETS_DIR / "splash_styles.css"
 SPLASH_JS_PATH = ASSETS_DIR / "splash.js"
 
-# Suppress Streamlit chrome while the full-viewport splash screen is active.
+# Suppress Streamlit chrome while the full-viewport intro is active.
 _SPLASH_HOST_CSS = """
 <style>
     [data-testid="stSidebar"],
@@ -49,7 +49,7 @@ def _get_splash_component():
     js_text = SPLASH_JS_PATH.read_text(encoding="utf-8")
 
     return st.components.v2.component(
-        "crp_minimal_splash",
+        "crp_factory_intro_3s",
         css=css_text,
         js=js_text,
         isolate_styles=True,
@@ -57,10 +57,10 @@ def _get_splash_component():
 
 
 def render_splash_if_needed(meta: dict | None = None) -> bool:
-    """Render the minimal splash screen on fresh visits or page refreshes.
+    """Render the 3-second factory intro on fresh visits or page refreshes.
 
-    Returns True while the splash screen is active (caller should stop),
-    or False once dismissed or completed for the current session.
+    Returns True while the intro is active (caller should stop),
+    or False once completed or skipped for the active session.
     """
     if "splash_completed" not in st.session_state:
         st.session_state["splash_completed"] = False
@@ -78,7 +78,7 @@ def render_splash_if_needed(meta: dict | None = None) -> bool:
     st.markdown(_SPLASH_HOST_CSS, unsafe_allow_html=True)
 
     result = splash_component(
-        key="crp_minimal_splash_instance",
+        key="crp_factory_intro_3s_instance",
         data={"theme": active_theme},
         on_entered_change=_noop,
     )

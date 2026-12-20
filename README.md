@@ -54,14 +54,12 @@ Transaction-level data is aggregated to one row per customer:
 
 ## UI/UX & Feature Enhancements
 
-- **5-Second 3D Splash Screen (Revenue Intelligence Factory):** Interactive full-viewport WebGL experience built with **Three.js** via Streamlit `components.v2` (no extra Python dependencies or page reload required) that automatically transitions to the dashboard after a strict **5-second maximum** with no buttons or user interaction required.
-  - **0–1s:** Futuristic industrial foundation, floor grid, gantry arches, and intake bay assemble.
-  - **1–2s:** Five distinct processing stations assemble rapidly (`Total Quantity`, `Average Price`, `Number of Transactions`, `Number of Products`, `Average Quantity`).
-  - **2–3s:** Glowing transparent data pipelines connect all five stations toward the center.
-  - **3–4s:** Central **Linear Regression** engine (tilted 3D hyperplane inside gimbal rings) and output terminal activate.
-  - **4–5s:** Completed factory is revealed with `CUSTOMER REVENUE PREDICTION` / *Where customer data becomes revenue intelligence.*, then fades automatically into the dashboard at 5.0 seconds.
-  - **Theme & Visit Behaviour:** Preserves the original dark purple gradient (`#0f0c29` → `#302b63` → `#24243e`) and supports the Slate & Teal light theme. Plays on every fresh visit or browser refresh (`st.session_state`); subsequent dashboard reruns never replay it.
-  - **Instant Frame-0 Fallback:** Renders a lightweight animated SVG factory immediately while Three.js loads (1.8s timeout) and falls back seamlessly when WebGL is unavailable or `prefers-reduced-motion` is enabled — always respecting the strict 5-second ceiling.
+- **3-Second Isometric Factory Intro:** Compact, layered metallic industrial facility built with inline SVG and CSS mechanical animations via Streamlit `components.v2` (no 3D libraries, no external CDN, no loading delay).
+  - **0–1s:** Beveled foundation platforms, gantry beams, and moving incoming conveyor assemble.
+  - **1–2s:** Five distinct processing stations (`Total Quantity`, `Average Price`, `Transactions`, `Products`, `Avg Quantity`) appear and link via thin illuminated pipelines.
+  - **2–3s:** Central **Linear Regression** processing unit activates with a traveling light pulse, revealing the completed facility and `CUSTOMER REVENUE PREDICTION` title before transitioning automatically into the dashboard.
+  - **Skip Intro & Session Behaviour:** Includes a small top-right **Skip Intro** button for instant entry with a single-fire guard. Plays on every fresh visit or browser refresh (`st.session_state`); subsequent dashboard reruns never replay it.
+  - **Theme Compatible:** Preserves the exact original dark purple gradient (`#0f0c29` → `#302b63` → `#24243e`) and adapts cleanly to the Slate & Teal light theme.
 - **Consistent Lucide Icons:** All emojis in the application UI have been replaced with inline SVG Lucide icons (and SVG CSS masks for native Streamlit widgets) with consistent size and stroke weight.
 - **Dark & Light Theme Toggle:** Switch directly from the sidebar while preserving all entered input values, the latest prediction, and session history.
   - **Dark Mode (default):** Preserves the original purple gradient (`#0f0c29` → `#302b63` → `#24243e`) and visual identity.
@@ -108,14 +106,14 @@ The app will open in your browser at `http://localhost:8501`.
 Customer_Revenue_Prediction/
 │
 ├── app.py                              # Main Streamlit web application
-├── splash.py                           # Streamlit components.v2 3D splash bridge
+├── splash.py                           # Streamlit components.v2 minimal splash bridge
 ├── styles.py                           # Dark & Light theme CSS + widget icon bindings
 ├── charts.py                           # Plotly model comparison & coefficient charts
 ├── ui_icons.py                         # Centralized Lucide SVG icon helper
 ├── assets/
 │   ├── favicon.svg                     # Lucide wallet SVG favicon
-│   ├── splash_styles.css               # Theme-aware splash overlay styles
-│   └── splash.js                       # Procedural Three.js 3D factory & SVG fallback
+│   ├── splash_styles.css               # 3-second isometric factory CSS (dark & light)
+│   └── splash.js                       # Layered SVG factory & single-fire 3s controller
 ├── Customer_Revenue_Prediction.ipynb   # Full ML pipeline notebook
 ├── details.md                          # Interview preparation & project notes
 ├── linear_regression_model.pkl         # Serialised trained model

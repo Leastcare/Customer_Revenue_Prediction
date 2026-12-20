@@ -1,364 +1,464 @@
-/* Revenue Intelligence Factory — 5-Second Auto-Transition Splash Stylesheet
- * Mounted inside a Streamlit components.v2 ShadowRoot for full style isolation.
- * Preserves the original dark purple gradient and Slate & Teal light palette.
+/* Customer Revenue Prediction — 3-Second Isometric Factory Intro
+ * Mounted inside a Streamlit components.v2 ShadowRoot for style isolation.
+ * Strictly balanced: centered metallic factory, understated title, Skip Intro.
  */
 
 :host {
   display: block;
 }
 
-.rif-root {
-  --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-  --surface: rgba(15, 12, 41, 0.56);
-  --surface-strong: rgba(15, 12, 41, 0.78);
-  --border: rgba(167, 139, 250, 0.28);
-  --text-primary: #f8fafc;
-  --text-secondary: rgba(226, 232, 240, 0.80);
+.fx-root {
+  --bg: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  --text: #f8fafc;
+  --text-muted: rgba(226, 232, 240, 0.58);
+  --label-ink: rgba(226, 232, 240, 0.72);
   --accent: #a78bfa;
-  --vignette: radial-gradient(ellipse at center, rgba(15, 12, 41, 0.04) 40%, rgba(10, 8, 28, 0.72) 100%);
-  --scrim: linear-gradient(to top, rgba(15, 12, 41, 0.88) 0%, rgba(15, 12, 41, 0.48) 46%, rgba(15, 12, 41, 0) 100%);
+  --accent-deep: #7c3aed;
+  --accent-glow: rgba(167, 139, 250, 0.35);
+  --metal-top: #4b4674;
+  --metal-top-hi: #615b91;
+  --metal-left: #312d52;
+  --metal-right: #201d39;
+  --metal-dark: #15122b;
+  --beam-top: #565180;
+  --beam-side: #282445;
+  --glass-bg: #181434;
+  --glass-tint: rgba(167, 139, 250, 0.14);
+  --pipe-bed: rgba(255, 255, 255, 0.12);
+  --floor-shadow: rgba(6, 4, 18, 0.52);
 
   position: fixed;
   inset: 0;
   width: 100vw;
   height: 100vh;
   z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  box-sizing: border-box;
   overflow: hidden;
-  background: var(--bg-gradient);
-  color: var(--text-primary);
+  background: var(--bg);
+  color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  transition: opacity 0.35s ease;
   -webkit-font-smoothing: antialiased;
+  opacity: 1;
+  transition: opacity 0.26s ease;
 }
 
-.rif-root[data-theme="light"] {
-  --bg-gradient: #F3F7F7;
-  --surface: rgba(255, 255, 255, 0.82);
-  --surface-strong: rgba(255, 255, 255, 0.94);
-  --border: #DCE7E5;
-  --text-primary: #1E3438;
-  --text-secondary: #647477;
+.fx-root[data-theme="light"] {
+  --bg: #F3F7F7;
+  --text: #1E3438;
+  --text-muted: #647477;
+  --label-ink: #485e62;
   --accent: #0F766E;
-  --vignette: radial-gradient(ellipse at center, rgba(243, 247, 247, 0) 50%, rgba(220, 231, 229, 0.55) 100%);
-  --scrim: linear-gradient(to top, rgba(243, 247, 247, 0.94) 0%, rgba(243, 247, 247, 0.62) 48%, rgba(243, 247, 247, 0) 100%);
+  --accent-deep: #115E59;
+  --accent-glow: rgba(15, 118, 110, 0.22);
+  --metal-top: #e7efef;
+  --metal-top-hi: #f5f9f9;
+  --metal-left: #c8d7d5;
+  --metal-right: #9db4b1;
+  --metal-dark: #6f8986;
+  --beam-top: #d7e4e2;
+  --beam-side: #96aeab;
+  --glass-bg: #f6fbfa;
+  --glass-tint: rgba(15, 118, 110, 0.12);
+  --pipe-bed: #c4d5d2;
+  --floor-shadow: rgba(30, 52, 56, 0.14);
 }
 
-.rif-root.is-exiting {
+.fx-root.is-exiting {
   opacity: 0;
   pointer-events: none;
 }
 
-/* Full-bleed WebGL Canvas */
-.rif-canvas-wrap {
+/* Minimal top-right Skip Intro button */
+.fx-skip {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-}
-
-.rif-canvas-wrap canvas {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-}
-
-/* Subtle architectural vignette & readability scrim */
-.rif-vignette {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: var(--vignette);
-}
-
-.rif-scrim {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 54vh;
-  z-index: 3;
-  pointer-events: none;
-  background: var(--scrim);
-  opacity: 0;
-  transition: opacity 0.45s ease;
-}
-
-.rif-root.is-revealed .rif-scrim {
-  opacity: 1;
-}
-
-/* Subtle top-left brand badge */
-.rif-topbar {
-  position: absolute;
-  top: 20px;
-  left: 24px;
+  top: 22px;
+  right: 26px;
   z-index: 10;
-  pointer-events: none;
-}
-
-.rif-brand-mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 12px;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
-.rif-brand-mark svg {
-  color: var(--accent);
-  flex-shrink: 0;
-}
-
-/* Minimal 5-second progress telemetry */
-.rif-stage-hud {
-  position: absolute;
-  left: 28px;
-  bottom: 24px;
-  z-index: 6;
-  width: min(340px, calc(100vw - 56px));
-  pointer-events: none;
-  transition: opacity 0.35s ease;
-}
-
-.rif-root.is-revealed .rif-stage-hud {
-  opacity: 0;
-}
-
-.rif-stage-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
-}
-
-.rif-stage-index {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--accent);
-}
-
-.rif-stage-name {
-  font-size: 11px;
+  padding: 6px 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-  text-align: right;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: color 0.18s ease;
 }
 
-.rif-progress-track {
+.fx-skip:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.fx-skip:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* Centered composition */
+.fx-stage {
+  width: min(760px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.fx-svg {
+  display: block;
   width: 100%;
-  height: 2px;
-  background: var(--border);
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.rif-progress-fill {
-  height: 100%;
-  width: 0%;
-  background: var(--accent);
-  border-radius: 999px;
-}
-
-/* Final Title Overlay (revealed at 4.0s — no buttons) */
-.rif-hero {
-  position: absolute;
-  left: 50%;
-  bottom: 10vh;
-  transform: translate(-50%, 18px);
-  z-index: 9;
-  width: min(860px, calc(100vw - 36px));
-  text-align: center;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.rif-root.is-revealed .rif-hero {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-
-.rif-hero-kicker {
-  display: inline-block;
-  margin-bottom: 10px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.rif-hero-title {
-  margin: 0;
-  font-size: clamp(1.9rem, 4.5vw, 3.4rem);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.12;
-  color: var(--text-primary);
-  text-transform: uppercase;
-}
-
-.rif-hero-tagline {
-  margin: 12px auto 18px auto;
-  max-width: 560px;
-  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
-  font-weight: 400;
-  font-style: italic;
-  letter-spacing: 0.02em;
-  line-height: 1.5;
-  color: var(--text-secondary);
-}
-
-.rif-specs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-}
-
-.rif-spec-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 13px;
-  border-radius: 999px;
-  background: var(--surface-strong);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  color: var(--text-primary);
-  text-transform: uppercase;
-}
-
-.rif-status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #34d399;
-}
-
-.rif-root[data-theme="light"] .rif-status-dot {
-  background: #0F766E;
-}
-
-/* Fallback 2.5D Isometric SVG Factory (WebGL unavailable / reduced motion / slow CDN) */
-.rif-fallback {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 64px 24px 200px 24px;
-}
-
-.rif-fallback svg {
-  width: min(1020px, 100%);
-  max-height: 58vh;
   height: auto;
+  overflow: visible;
 }
 
-.rif-flow-line {
-  stroke-dasharray: 8 8;
-  animation: rifDash 0.9s linear infinite;
+/* Understated centered project title */
+.fx-title {
+  margin: 18px 0 0 0;
+  text-align: center;
+  font-size: clamp(1.08rem, 2.05vw, 1.56rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(7px);
+  animation: fxRiseFade 0.48s cubic-bezier(0.22, 1, 0.36, 1) 2.18s forwards;
 }
 
-@keyframes rifDash {
-  to { stroke-dashoffset: -32; }
+/* SVG station names (quiet, restrained) */
+.fx-st-label {
+  fill: var(--label-ink);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
 }
 
-.rif-pulse-node {
-  animation: rifPulse 1.4s ease-in-out infinite;
+/* ------------------------------------------------------------------
+ * 0.0–1.0s — Foundation platforms, beams & conveyor assemble
+ * ------------------------------------------------------------------ */
+.fx-shadow {
+  opacity: 0;
+  animation: fxFade 0.55s ease 0.05s forwards;
+}
+
+.fx-foundation {
+  opacity: 0;
+  transform: translateY(26px);
+  animation: fxRise 0.58s cubic-bezier(0.2, 0.88, 0.28, 1) 0.04s forwards;
+}
+
+.fx-beams {
+  opacity: 0;
+  transform: translateY(-22px);
+  animation: fxDrop 0.52s cubic-bezier(0.2, 0.88, 0.28, 1) 0.36s forwards;
+}
+
+.fx-conveyor-assembly {
+  opacity: 0;
+  transform: translateX(-18px);
+  animation: fxSlide 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.48s forwards;
+}
+
+.fx-belt-slats {
+  stroke-dasharray: 4 6;
+  animation: fxBelt 0.75s linear infinite;
+}
+
+.fx-crate-1 {
+  animation: fxCrateMove 1.6s linear infinite;
+}
+
+.fx-crate-2 {
+  animation: fxCrateMove 1.6s linear 0.8s infinite;
+}
+
+/* ------------------------------------------------------------------
+ * 1.0–2.0s — Five processing stations appear & pipelines connect
+ * ------------------------------------------------------------------ */
+.fx-station {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fxRise 0.42s cubic-bezier(0.2, 0.9, 0.28, 1) forwards;
+}
+
+.fx-s1 { animation-delay: 0.96s; }
+.fx-s2 { animation-delay: 1.08s; }
+.fx-s3 { animation-delay: 1.20s; }
+.fx-s4 { animation-delay: 1.32s; }
+.fx-s5 { animation-delay: 1.44s; }
+
+/* Subtle mechanical life inside stations */
+.fx-needle {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: fxNeedle 1.35s ease-in-out infinite alternate;
+}
+
+.fx-drum-ticks {
+  animation: fxSpinSlow 2.6s linear infinite;
   transform-box: fill-box;
   transform-origin: center;
 }
 
-@keyframes rifPulse {
-  0%, 100% { opacity: 0.72; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.18); }
+.fx-carousel {
+  animation: fxSpinSlow 3.4s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-.rif-wave-draw {
-  stroke-dasharray: 420;
-  stroke-dashoffset: 420;
-  animation: rifDrawWave 1.4s ease 2.4s forwards;
+.fx-level-a {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: fxLevelPulse 1.1s ease-in-out infinite alternate;
 }
 
-@keyframes rifDrawWave {
+.fx-level-b {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: fxLevelPulse 1.1s ease-in-out 0.5s infinite alternate;
+}
+
+/* Recessed conduit channels + thin illuminated pipelines */
+.fx-pipe-bed {
+  stroke: var(--pipe-bed);
+  opacity: 0;
+  animation: fxFade 0.28s ease 1.25s forwards;
+}
+
+.fx-pipe-glow {
+  stroke: var(--accent);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: fxDraw 0.48s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+.fx-p1 { animation-delay: 1.38s; }
+.fx-p2 { animation-delay: 1.45s; }
+.fx-p3 { animation-delay: 1.52s; }
+.fx-p4 { animation-delay: 1.59s; }
+.fx-p5 { animation-delay: 1.66s; }
+.fx-pout { animation-delay: 2.30s; }
+
+/* Traveling light pulse through connected pipelines (2.0–3.0s) */
+.fx-pulse {
+  stroke: var(--text);
+  stroke-width: 2.4;
+  stroke-dasharray: 0.14 0.86;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  animation: fxTravel 0.95s ease-in-out 2.04s forwards;
+}
+
+/* ------------------------------------------------------------------
+ * 2.0–3.0s — Central Linear Regression unit activates
+ * ------------------------------------------------------------------ */
+.fx-core {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fxRise 0.42s cubic-bezier(0.2, 0.9, 0.28, 1) 1.72s forwards;
+}
+
+.fx-core-cap {
+  opacity: 0;
+  transform: translateY(-16px);
+  animation: fxDrop 0.36s cubic-bezier(0.2, 0.9, 0.28, 1) 1.94s forwards;
+}
+
+.fx-core-window {
+  fill: var(--glass-bg);
+  stroke: var(--pipe-bed);
+  animation: fxCoreActivate 0.48s ease 2.05s forwards;
+}
+
+.fx-core-led {
+  fill: var(--pipe-bed);
+  animation: fxLedOn 0.32s ease 2.08s forwards;
+}
+
+.fx-fit-line {
+  stroke: var(--accent);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: fxDraw 0.44s ease 2.12s forwards;
+}
+
+.fx-dot {
+  fill: var(--text);
+  opacity: 0;
+  animation: fxFade 0.24s ease 2.06s forwards;
+}
+
+.fx-gear-ring {
+  stroke: var(--accent);
+  stroke-dasharray: 6 5;
+  opacity: 0.25;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fxGearOn 0.4s ease 2.05s forwards, fxSpinSlow 5s linear 2.0s infinite;
+}
+
+.fx-out-unit {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: fxRise 0.38s cubic-bezier(0.22, 1, 0.36, 1) 2.15s forwards;
+}
+
+.fx-out-line {
+  stroke: var(--accent);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: fxDraw 0.42s ease 2.34s forwards;
+}
+
+/* Trim strips light up on factory activation */
+.fx-trim {
+  fill: var(--accent-deep);
+  opacity: 0.45;
+  animation: fxTrimGlow 0.55s ease 2.05s forwards;
+}
+
+/* Keyframes */
+@keyframes fxFade {
+  to { opacity: 1; }
+}
+
+@keyframes fxRise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fxDrop {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fxSlide {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fxRiseFade {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fxDraw {
   to { stroke-dashoffset: 0; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .rif-flow-line,
-  .rif-pulse-node {
-    animation: none;
-  }
-  .rif-wave-draw {
-    stroke-dashoffset: 0;
-    animation: none;
+@keyframes fxBelt {
+  to { stroke-dashoffset: -10; }
+}
+
+@keyframes fxCrateMove {
+  0% { transform: translate(0px, 0px); opacity: 0; }
+  14% { opacity: 1; }
+  84% { opacity: 1; }
+  100% { transform: translate(62px, -35.8px); opacity: 0; }
+}
+
+@keyframes fxNeedle {
+  from { transform: rotate(-34deg); }
+  to { transform: rotate(34deg); }
+}
+
+@keyframes fxSpinSlow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fxLevelPulse {
+  from { transform: scaleY(0.45); }
+  to { transform: scaleY(0.96); }
+}
+
+@keyframes fxTravel {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  15% { opacity: 0.88; }
+  85% { opacity: 0.88; }
+  100% { stroke-dashoffset: -0.2; opacity: 0; }
+}
+
+@keyframes fxCoreActivate {
+  to {
+    stroke: var(--accent);
+    fill: var(--glass-tint);
   }
 }
 
-/* Responsive Tablet & Mobile Adjustments */
+@keyframes fxLedOn {
+  to { fill: var(--accent); }
+}
+
+@keyframes fxGearOn {
+  to { opacity: 0.78; }
+}
+
+@keyframes fxTrimGlow {
+  to { fill: var(--accent); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-shadow,
+  .fx-foundation,
+  .fx-beams,
+  .fx-conveyor-assembly,
+  .fx-station,
+  .fx-core,
+  .fx-core-cap,
+  .fx-out-unit,
+  .fx-pipe-bed,
+  .fx-dot,
+  .fx-title {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .fx-pipe-glow,
+  .fx-fit-line,
+  .fx-out-line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .fx-belt-slats,
+  .fx-crate-1,
+  .fx-crate-2,
+  .fx-needle,
+  .fx-drum-ticks,
+  .fx-carousel,
+  .fx-level-a,
+  .fx-level-b,
+  .fx-gear-ring,
+  .fx-pulse {
+    animation: none;
+  }
+  .fx-core-window {
+    animation: none;
+    stroke: var(--accent);
+    fill: var(--glass-tint);
+  }
+  .fx-core-led,
+  .fx-trim {
+    animation: none;
+    fill: var(--accent);
+    opacity: 1;
+  }
+}
+
 @media (max-width: 768px) {
-  .rif-topbar {
-    top: 14px;
-    left: 14px;
-  }
-  .rif-brand-mark span {
-    display: none;
-  }
-  .rif-brand-mark {
-    width: 34px;
-    height: 34px;
-    padding: 0;
-    justify-content: center;
-  }
-  .rif-stage-hud {
-    left: 16px;
+  .fx-skip {
+    top: 16px;
     right: 16px;
-    bottom: 18px;
-    width: auto;
   }
-  .rif-hero {
-    bottom: 8vh;
-    width: calc(100vw - 28px);
+  .fx-title {
+    margin-top: 14px;
+    letter-spacing: 0.11em;
   }
-  .rif-hero-title {
-    font-size: 1.55rem;
-    letter-spacing: 0.05em;
-  }
-  .rif-hero-tagline {
-    font-size: 0.9rem;
-    margin: 10px auto 14px auto;
-  }
-  .rif-spec-pill {
-    font-size: 9.5px;
-    padding: 5px 10px;
-  }
-  .rif-fallback {
-    padding: 60px 12px 220px 12px;
+  .fx-st-label {
+    font-size: 8.5px;
   }
 }
